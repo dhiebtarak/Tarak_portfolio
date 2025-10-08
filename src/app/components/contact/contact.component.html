@@ -1,0 +1,151 @@
+<section id="contact" class="py-20 relative min-h-screen flex items-center">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div id="contact-section" [@fadeInUp] class="text-center mb-16">
+      <h2 class="text-4xl sm:text-6xl font-bold mb-6">
+        <span class="bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
+          Let's Build Something
+        </span>
+        <br />
+        <span class="bg-gradient-to-r from-gray-300 via-gray-400 to-gray-500 bg-clip-text text-transparent">
+          Great Together
+        </span>
+      </h2>
+      <p class="text-gray-400 text-xl max-w-2xl mx-auto">
+        Ready to collaborate on your next AI/ML project? Let's discuss how we can bring your ideas to life.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+      <!-- Contact Form -->
+      <div [@slideInLeft] class="relative">
+        <div class="bg-gradient-to-br from-gray-900/40 to-gray-800/20 backdrop-blur-sm border border-gray-700/30 rounded-2xl p-8">
+          <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-6">
+            <!-- Name Field -->
+            <div class="relative">
+              <input
+                formControlName="name"
+                type="text"
+                (focus)="onFieldFocus('name')"
+                (blur)="onFieldBlur()"
+                class="w-full bg-transparent border border-gray-600/50 rounded-lg px-4 py-4 text-white placeholder-transparent focus:border-gray-500 focus:outline-none transition-colors duration-300"
+                required
+              />
+              <label
+                class="absolute left-4 transition-all duration-300 pointer-events-none top-4 text-gray-500"
+                [ngClass]="{ '-top-2 text-sm text-gray-400 bg-black px-2': focusedField === 'name' || form.get('name')?.value }"
+              >
+                Your Name
+              </label>
+            </div>
+
+            <!-- Email Field -->
+            <div class="relative">
+              <input
+                formControlName="email"
+                type="email"
+                (focus)="onFieldFocus('email')"
+                (blur)="onFieldBlur()"
+                class="w-full bg-transparent border border-gray-600/50 rounded-lg px-4 py-4 text-white placeholder-transparent focus:border-gray-500 focus:outline-none transition-colors duration-300"
+                required
+              />
+              <label
+                class="absolute left-4 transition-all duration-300 pointer-events-none top-4 text-gray-500"
+                [ngClass]="{ '-top-2 text-sm text-gray-400 bg-black px-2': focusedField === 'email' || form.get('email')?.value }"
+              >
+                Your Email
+              </label>
+            </div>
+
+            <!-- Subject Field -->
+            <div class="relative">
+              <input
+                formControlName="subject"
+                type="text"
+                (focus)="onFieldFocus('subject')"
+                (blur)="onFieldBlur()"
+                class="w-full bg-transparent border border-gray-600/50 rounded-lg px-4 py-4 text-white placeholder-transparent focus:border-gray-500 focus:outline-none transition-colors duration-300"
+                required
+              />
+              <label
+                class="absolute left-4 transition-all duration-300 pointer-events-none top-4 text-gray-500"
+                [ngClass]="{ '-top-2 text-sm text-gray-400 bg-black px-2': focusedField === 'subject' || form.get('subject')?.value }"
+              >
+                Subject
+              </label>
+            </div>
+
+            <!-- Message Field -->
+            <div class="relative">
+              <textarea
+                formControlName="message"
+                rows="6"
+                (focus)="onFieldFocus('message')"
+                (blur)="onFieldBlur()"
+                class="w-full bg-transparent border border-gray-600/50 rounded-lg px-4 py-4 text-white placeholder-transparent focus:border-gray-500 focus:outline-none transition-colors duration-300 resize-none"
+                required
+              ></textarea>
+              <label
+                class="absolute left-4 transition-all duration-300 pointer-events-none top-4 text-gray-500"
+                [ngClass]="{ '-top-2 text-sm text-gray-400 bg-black px-2': focusedField === 'message' || form.get('message')?.value }"
+              >
+                Your Message
+              </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button
+              type="submit"
+              [@buttonHover]
+              class="w-full bg-gradient-to-r from-gray-700 to-gray-600 text-white font-semibold py-4 px-6 rounded-lg hover:from-gray-600 hover:to-gray-500 transition-all duration-300 flex items-center justify-center gap-2 group"
+            >
+              <lucide-icon name="send" class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"></lucide-icon>
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Contact Information -->
+      <div [@slideInRight] class="space-y-8">
+        <div class="space-y-6">
+          <h3 class="text-2xl font-bold text-white mb-6">Get in Touch</h3>
+          <div *ngFor="let info of contactInfo" class="flex items-center gap-4">
+            <div class="text-gray-400">
+              <lucide-icon [name]="info.name" class="w-5 h-5"></lucide-icon>
+            </div>
+            <div>
+              <p class="text-gray-400 text-sm">{{ info.label }}</p>
+              <p class="text-white font-medium">{{ info.value }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-bold text-white mb-6">Connect with Me</h3>
+          <div class="flex gap-4">
+            <a
+              *ngFor="let social of socialLinks"
+              [href]="social.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="p-4 bg-gradient-to-br from-gray-800/50 to-gray-700/30 border border-gray-600/30 rounded-xl text-gray-400 {{ social.color }} transition-all duration-300 group hover:border-gray-500/50 cursor-pointer"
+            >
+              <div class="group-hover:scale-110 transition-transform duration-300">
+                <lucide-icon [name]="social.name" class="w-6 h-6"></lucide-icon>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-gray-900/40 to-gray-800/20 backdrop-blur-sm border border-gray-700/30 rounded-2xl p-6">
+          <h4 class="text-lg font-semibold text-white mb-3">Let's Collaborate</h4>
+          <p class="text-gray-400 leading-relaxed">
+            I'm always excited to work on innovative AI/ML projects and help bring cutting-edge 
+            solutions to life. Whether you need consultation, development, or a full-scale AI implementation, 
+            I'm here to help make your vision a reality.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
