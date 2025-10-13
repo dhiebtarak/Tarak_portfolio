@@ -1,6 +1,17 @@
-import { Component, AfterViewInit, ElementRef, OnDestroy } from '@angular/core';
+import {
+  Component,
+  AfterViewInit,
+  ElementRef,
+  OnDestroy
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { trigger, transition, style, animate, stagger, query } from '@angular/animations';
+import {
+  trigger,
+  transition,
+  style,
+  animate,
+  state
+} from '@angular/animations';
 import { LucideAngularModule, Briefcase, Code2 } from 'lucide-angular';
 
 @Component({
@@ -8,32 +19,39 @@ import { LucideAngularModule, Briefcase, Code2 } from 'lucide-angular';
   standalone: true,
   imports: [CommonModule, LucideAngularModule],
   templateUrl: './experience.component.html',
-  styleUrl: './experience.component.scss',
-  // Add this to your animations array in the component decorator
-animations: [
-  trigger('fadeInUp', [
-    transition(':enter', [
-      style({ opacity: 0, transform: 'translateY(30px)' }),
-      animate('0.8s ease-out', style({ opacity: 1, transform: 'translateY(0)' }))
-    ])
-  ]),
-  trigger('staggerTimeline', [
-    transition(':enter', [
-      query('.timeline-item', [
+  styleUrls: ['./experience.component.scss'],
+  animations: [
+    // Section title fade in & slide up on first load
+    trigger('fadeInUp', [
+      transition(':enter', [
         style({ opacity: 0, transform: 'translateY(30px)' }),
-        stagger(120, [
-          animate('0.6s cubic-bezier(.4,0,.2,1)', style({ opacity: 1, transform: 'translateY(0)' }))
-        ])
-      ], { optional: true })
+        animate('0.8s ease-out', style({ opacity: 1, transform: 'translateY(0)' }))
+      ])
+    ]),
+
+    // Entire section fades in/out when scrolling
+    trigger('fadeInOutOnScroll', [
+      state('visible', style({ opacity: 1, transform: 'translateY(0)' })),
+      state('hidden', style({ opacity: 0, transform: 'translateY(-30px)' })),
+      transition('visible <=> hidden', [
+        animate('500ms ease-in-out')
+      ])
+    ]),
+
+    // Each experience card fades from right
+    trigger('fadeInRight', [
+      state('hidden', style({ opacity: 0, transform: 'translateX(50px)' })),
+      state('visible', style({ opacity: 1, transform: 'translateX(0)' })),
+      transition('hidden => visible', animate('700ms ease-out'))
     ])
-  ])
-]
+  ]
 })
 export class ExperienceComponent implements AfterViewInit, OnDestroy {
   iconMap: { [key: string]: any } = {
     briefcase: Briefcase,
     code: Code2
   };
+
   experiences = [
     {
       name: 'briefcase',
@@ -64,29 +82,44 @@ export class ExperienceComponent implements AfterViewInit, OnDestroy {
     }
   ];
 
-  inView = false;
-  private observer: IntersectionObserver | undefined = undefined;
+  inView = 'hidden';
+  itemVisibility: string[] = [];
+  private sectionObserver?: IntersectionObserver;
+  private itemObservers: IntersectionObserver[] = [];
 
   constructor(private el: ElementRef) {}
 
   ngAfterViewInit() {
-    setTimeout(() => {
-      const element = this.el.nativeElement.querySelector('#experience-section') as HTMLElement;
-      if (element) {
-        this.observer = new IntersectionObserver(([entry]) => {
-          if (entry.isIntersecting) {
-            this.inView = true;
-            this.observer?.disconnect();
-          }
-        }, { threshold: 0.2 });
-        this.observer.observe(element);
-      } else {
-        console.error('Element #experience-section not found!');
-      }
-    }, 0);
+    // Observe entire section
+    const section = this.el.nativeElement.querySelector('#experience');
+    if (section) {
+      this.sectionObserver = new IntersectionObserver(
+        ([entry]) => {
+          this.inView = entry.isIntersecting ? 'visible' : 'hidden';
+        },
+        { threshold: 0.2 }
+      );
+      this.sectionObserver.observe(section);
+    }
+
+    // Observe each experience item
+    const items = this.el.nativeElement.querySelectorAll('.timeline-item');
+    this.itemVisibility = Array(items.length).fill('hidden');
+
+    items.forEach((item: HTMLElement, i: number) => {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) this.itemVisibility[i] = 'visible';
+        },
+        { threshold: 0.3 }
+      );
+      observer.observe(item);
+      this.itemObservers.push(observer);
+    });
   }
 
   ngOnDestroy() {
-    this.observer?.disconnect();
+    this.sectionObserver?.disconnect();
+    this.itemObservers.forEach(o => o.disconnect());
   }
 }

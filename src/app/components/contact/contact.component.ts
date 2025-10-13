@@ -1,7 +1,7 @@
 import { Component, AfterViewInit, ElementRef, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormGroup, FormBuilder } from '@angular/forms';
-import { trigger, transition, style, animate } from '@angular/animations';
+import { trigger, transition, style, animate, state } from '@angular/animations';
 import { LucideAngularModule } from 'lucide-angular';
 
 @Component({
@@ -11,27 +11,55 @@ import { LucideAngularModule } from 'lucide-angular';
   templateUrl: './contact.component.html',
   styleUrls: ['./contact.component.scss'],
   animations: [
+    // Fade in from bottom for section heading (scroll-triggered)
     trigger('fadeInUp', [
-      transition(':enter', [
-        style({ opacity: 0, transform: 'translateY(30px)' }),
+      state('hidden', style({ opacity: 0, transform: 'translateY(30px)' })),
+      state('visible', style({ opacity: 1, transform: 'translateY(0)' })),
+      transition('hidden => visible', [
         animate('0.8s ease-out')
+      ]),
+      transition('visible => hidden', [
+        animate('0.5s ease-in')
       ])
     ]),
+
+    // Slide in from left for form (scroll-triggered)
     trigger('slideInLeft', [
-      transition(':enter', [
-        style({ opacity: 0, transform: 'translateX(-50px)' }),
-        animate('0.8s 0.2s ease-out')
+      state('hidden', style({ opacity: 0, transform: 'translateX(-50px)' })),
+      state('visible', style({ opacity: 1, transform: 'translateX(0)' })),
+      transition('hidden => visible', [
+        animate('0.8s ease-out')
+      ]),
+      transition('visible => hidden', [
+        animate('0.5s ease-in')
       ])
     ]),
+
+    // Slide in from right for info (scroll-triggered)
     trigger('slideInRight', [
-      transition(':enter', [
-        style({ opacity: 0, transform: 'translateX(50px)' }),
-        animate('0.8s 0.4s ease-out')
+      state('hidden', style({ opacity: 0, transform: 'translateX(50px)' })),
+      state('visible', style({ opacity: 1, transform: 'translateX(0)' })),
+      transition('hidden => visible', [
+        animate('0.8s ease-out')
+      ]),
+      transition('visible => hidden', [
+        animate('0.5s ease-in')
       ])
     ]),
+
+    // Entire section fades in/out when scrolling
+    trigger('fadeInOutOnScroll', [
+      state('visible', style({ opacity: 1, transform: 'translateY(0)' })),
+      state('hidden', style({ opacity: 0, transform: 'translateY(-30px)' })),
+      transition('visible <=> hidden', [
+        animate('500ms ease-in-out')
+      ])
+    ]),
+
+    // Button hover (enter animation on load, as original)
     trigger('buttonHover', [
       transition(':enter', [
-        animate('0.3s ease-out', style({ scale: 1.02 }))
+        animate('0.3s ease-out', style({ transform: 'scale(1.02)' }))
       ])
     ])
   ]
@@ -65,31 +93,56 @@ export class ContactComponent implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit() {
-    setTimeout(() => {
-      const element = this.el.nativeElement.querySelector('#contact-section') as HTMLElement;
-      if (element) {
-        this.observer = new IntersectionObserver(([entry]) => {
-          if (entry.isIntersecting) {
-            this.inView = true;
-            this.observer?.disconnect();
-          }
-        }, { threshold: 0.2 });
-        this.observer.observe(element);
-      } else {
-        console.error('Element #contact-section not found!');
-      }
-    }, 0);
+    // Observe the entire section for symmetric scroll detection
+    const element = this.el.nativeElement.querySelector('#contact') as HTMLElement;
+    if (element) {
+      this.observer = new IntersectionObserver(([entry]) => {
+        this.inView = entry.isIntersecting;
+      }, { 
+        threshold: 0.1,
+        rootMargin: '-20% 0px -20% 0px' // Symmetric margins: expands viewport padding on top and bottom for consistent enter/exit detection
+      });
+      this.observer.observe(element);
+    } else {
+      console.error('Element #contact not found!');
+    }
   }
 
   ngOnDestroy() {
     this.observer?.disconnect();
   }
 
+  loading = false;
+
   onSubmit() {
     if (this.form.valid) {
-      console.log('Form submitted:', this.form.value);
+      this.loading = true;
+      const formData = this.form.value;
+  
+      fetch('http://localhost:5000/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      })
+      .then(res => res.json())
+      .then(data => {
+        this.loading = false;
+        if (data.message) {
+          alert('Message sent successfully!');
+          this.form.reset();
+        } else {
+          alert('Something went wrong.');
+        }
+      })
+      .catch(err => {
+        this.loading = false;
+        console.error(err);
+        alert('Error sending message.');
+      });
     }
   }
+  
+  
 
   onFieldFocus(field: string) {
     this.focusedField = field;

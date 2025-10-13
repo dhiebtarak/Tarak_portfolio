@@ -14,4 +14,16 @@
       border-radius: 1em;
     }
   }
+  .timeline-item:hover {
+    transform: translateY(-3px);
+    transition: transform 0.2s ease-in-out;
+  }
+  lucide-icon {
+    transition: transform 0.3s, color 0.3s;
+  }
+  lucide-icon:hover {
+    color: #a5b4fc;
+    transform: scale(1.1);
+  }
+    
   

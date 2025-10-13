@@ -1,6 +1,6 @@
-<section id="contact" class="py-20 relative min-h-screen flex items-center">
+<section id="contact" class="py-20 relative min-h-screen flex items-center" [@fadeInOutOnScroll]="inView ? 'visible' : 'hidden'">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-    <div id="contact-section" [@fadeInUp] class="text-center mb-16">
+    <div id="contact-section" [@fadeInUp]="inView ? 'visible' : 'hidden'" class="text-center mb-16">
       <h2 class="text-4xl sm:text-6xl font-bold mb-6">
         <span class="bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
           Let's Build Something
@@ -17,7 +17,7 @@
 
     <div class="grid lg:grid-cols-2 gap-12 items-start">
       <!-- Contact Form -->
-      <div [@slideInLeft] class="relative">
+      <div [@slideInLeft]="inView ? 'visible' : 'hidden'" class="relative">
         <div class="bg-gradient-to-br from-gray-900/40 to-gray-800/20 backdrop-blur-sm border border-gray-700/30 rounded-2xl p-8">
           <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-6">
             <!-- Name Field -->
@@ -27,12 +27,13 @@
                 type="text"
                 (focus)="onFieldFocus('name')"
                 (blur)="onFieldBlur()"
-                class="w-full bg-transparent border border-gray-600/50 rounded-lg px-4 py-4 text-white placeholder-transparent focus:border-gray-500 focus:outline-none transition-colors duration-300"
+                class="w-full bg-transparent border border-gray-600/50 rounded-lg px-4 py-3 text-white focus:border-gray-500 focus:outline-none transition-colors duration-300 peer"
+                placeholder=" "
                 required
               />
               <label
-                class="absolute left-4 transition-all duration-300 pointer-events-none top-4 text-gray-500"
-                [ngClass]="{ '-top-2 text-sm text-gray-400 bg-black px-2': focusedField === 'name' || form.get('name')?.value }"
+                for="name"
+                class="absolute left-4 top-3 text-gray-500 transition-all duration-300 pointer-events-none bg-transparent text-sm peer-focus:-top-2 peer-focus:text-gray-400 peer-focus:bg-black peer-focus:px-2 peer-valid:-top-2 peer-valid:text-gray-400 peer-valid:bg-black peer-valid:px-2"
               >
                 Your Name
               </label>
@@ -45,12 +46,13 @@
                 type="email"
                 (focus)="onFieldFocus('email')"
                 (blur)="onFieldBlur()"
-                class="w-full bg-transparent border border-gray-600/50 rounded-lg px-4 py-4 text-white placeholder-transparent focus:border-gray-500 focus:outline-none transition-colors duration-300"
+                class="w-full bg-transparent border border-gray-600/50 rounded-lg px-4 py-3 text-white focus:border-gray-500 focus:outline-none transition-colors duration-300 peer"
+                placeholder=" "
                 required
               />
               <label
-                class="absolute left-4 transition-all duration-300 pointer-events-none top-4 text-gray-500"
-                [ngClass]="{ '-top-2 text-sm text-gray-400 bg-black px-2': focusedField === 'email' || form.get('email')?.value }"
+                for="email"
+                class="absolute left-4 top-3 text-gray-500 transition-all duration-300 pointer-events-none bg-transparent text-sm peer-focus:-top-2 peer-focus:text-gray-400 peer-focus:bg-black peer-focus:px-2 peer-valid:-top-2 peer-valid:text-gray-400 peer-valid:bg-black peer-valid:px-2"
               >
                 Your Email
               </label>
@@ -63,12 +65,13 @@
                 type="text"
                 (focus)="onFieldFocus('subject')"
                 (blur)="onFieldBlur()"
-                class="w-full bg-transparent border border-gray-600/50 rounded-lg px-4 py-4 text-white placeholder-transparent focus:border-gray-500 focus:outline-none transition-colors duration-300"
+                class="w-full bg-transparent border border-gray-600/50 rounded-lg px-4 py-3 text-white focus:border-gray-500 focus:outline-none transition-colors duration-300 peer"
+                placeholder=" "
                 required
               />
               <label
-                class="absolute left-4 transition-all duration-300 pointer-events-none top-4 text-gray-500"
-                [ngClass]="{ '-top-2 text-sm text-gray-400 bg-black px-2': focusedField === 'subject' || form.get('subject')?.value }"
+                for="subject"
+                class="absolute left-4 top-3 text-gray-500 transition-all duration-300 pointer-events-none bg-transparent text-sm peer-focus:-top-2 peer-focus:text-gray-400 peer-focus:bg-black peer-focus:px-2 peer-valid:-top-2 peer-valid:text-gray-400 peer-valid:bg-black peer-valid:px-2"
               >
                 Subject
               </label>
@@ -81,12 +84,13 @@
                 rows="6"
                 (focus)="onFieldFocus('message')"
                 (blur)="onFieldBlur()"
-                class="w-full bg-transparent border border-gray-600/50 rounded-lg px-4 py-4 text-white placeholder-transparent focus:border-gray-500 focus:outline-none transition-colors duration-300 resize-none"
+                class="w-full bg-transparent border border-gray-600/50 rounded-lg px-4 py-3 text-white focus:border-gray-500 focus:outline-none transition-colors duration-300 resize-none peer"
+                placeholder=" "
                 required
               ></textarea>
               <label
-                class="absolute left-4 transition-all duration-300 pointer-events-none top-4 text-gray-500"
-                [ngClass]="{ '-top-2 text-sm text-gray-400 bg-black px-2': focusedField === 'message' || form.get('message')?.value }"
+                for="message"
+                class="absolute left-4 top-3 text-gray-500 transition-all duration-300 pointer-events-none bg-transparent text-sm peer-focus:-top-2 peer-focus:text-gray-400 peer-focus:bg-black peer-focus:px-2 peer-valid:-top-2 peer-valid:text-gray-400 peer-valid:bg-black peer-valid:px-2"
               >
                 Your Message
               </label>
@@ -94,19 +98,20 @@
 
             <!-- Submit Button -->
             <button
-              type="submit"
-              [@buttonHover]
-              class="w-full bg-gradient-to-r from-gray-700 to-gray-600 text-white font-semibold py-4 px-6 rounded-lg hover:from-gray-600 hover:to-gray-500 transition-all duration-300 flex items-center justify-center gap-2 group"
-            >
-              <lucide-icon name="send" class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"></lucide-icon>
-              Send Message
-            </button>
+  type="submit"
+  [disabled]="loading"
+  [@buttonHover]
+  class="w-full bg-gradient-to-r from-gray-700 to-gray-600 text-white font-semibold py-4 px-6 rounded-lg hover:from-gray-600 hover:to-gray-500 transition-all duration-300 flex items-center justify-center gap-2 group"
+>
+  <lucide-icon name="send" class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"></lucide-icon>
+  {{ loading ? 'Sending...' : 'Send Message' }}
+</button>
           </form>
         </div>
       </div>
 
       <!-- Contact Information -->
-      <div [@slideInRight] class="space-y-8">
+      <div [@slideInRight]="inView ? 'visible' : 'hidden'" class="space-y-8">
         <div class="space-y-6">
           <h3 class="text-2xl font-bold text-white mb-6">Get in Touch</h3>
           <div *ngFor="let info of contactInfo" class="flex items-center gap-4">

@@ -1,7 +1,7 @@
 import { Component, AfterViewInit, ElementRef, OnDestroy, NgZone } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { trigger, transition, style, animate, query, stagger, state } from '@angular/animations';
-import { LucideAngularModule, TrendingUp, Code, Lightbulb, Award } from 'lucide-angular';
+import { LucideAngularModule, Code, Lightbulb, Award } from 'lucide-angular';
 
 @Component({
   selector: 'app-about',
@@ -39,14 +39,20 @@ import { LucideAngularModule, TrendingUp, Code, Lightbulb, Award } from 'lucide-
           animate('0.3s ease-in', style({ opacity: 0, transform: 'translateY(20px)' }))
         ], { optional: true })
       ])
+    ]),
+    // New fadeInOutOnScroll trigger to fade out/in entire about section on scroll
+    trigger('fadeInOutOnScroll', [
+      state('visible', style({ opacity: 1, transform: 'translateY(0)' })),
+      state('hidden', style({ opacity: 0, transform: 'translateY(-30px)' })),
+      transition('hidden <=> visible', animate('0.8s ease-out')),
     ])
   ]
 })
 export class AboutComponent implements AfterViewInit, OnDestroy {
   iconMap: { [key: string]: any } = {
-    'code': Code,
-    'lightbulb': Lightbulb,
-    'award': Award
+    code: Code,
+    lightbulb: Lightbulb,
+    award: Award
   };
 
   highlights = [

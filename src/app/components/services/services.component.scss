@@ -1,3 +1,175 @@
 :host {
-    display: block;
+  display: block;
+}
+
+.services-section {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  position: relative;
+  will-change: opacity, transform;
+}
+
+.container {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+
+  @media (min-width: 640px) {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
+
+  @media (min-width: 1024px) {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.title {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+
+  @media (min-width: 640px) {
+    font-size: 3rem;
+    line-height: 1;
+  }
+}
+
+.gradient-text {
+  background: linear-gradient(to right, #d1d5db, #6b7280);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  color: #9ca3af;
+  font-size: 1.125rem;
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.grid {
+  display: grid;
+  gap: 2rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.service-card {
+  position: relative;
+  cursor: pointer;
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom right, rgba(31, 41, 55, 0.2), rgba(17, 24, 39, 0.2));
+    border-radius: 1rem;
+    filter: blur(12px);
+    transition: all 300ms ease;
+  }
+
+  &:hover .overlay {
+    filter: blur(16px);
+  }
+
+  .card {
+    position: relative;
+    background: linear-gradient(to bottom right, rgba(17, 24, 39, 0.4), rgba(31, 41, 55, 0.2));
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(55, 65, 81, 0.3);
+    border-radius: 1rem;
+    padding: 2rem;
+    transition: all 300ms ease;
+
+    .relative {
+      transition: transform 0.3s ease;
+    }
+
+    &:hover {
+      border-color: rgba(75, 85, 99, 0.5);
+
+      .relative {
+        transform: scale(1.05);
+      }
+    }
+
+    .inner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom right, rgba(75, 85, 99, 0.05), rgba(31, 41, 55, 0.05));
+      border-radius: 1rem;
+      opacity: 0;
+      transition: opacity 300ms ease;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 10;
+
+      .icon-container {
+        color: #9ca3af;
+        transition: color 300ms ease;
+        margin-bottom: 1.5rem;
+
+        .icon {
+          width: 2rem;
+          height: 2rem;
+        }
+
+        &:hover {
+          color: #d1d5db;
+        }
+      }
+
+      .heading {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 1rem;
+        transition: color 300ms ease;
+
+        &:hover {
+          color: #f3f4f6;
+        }
+      }
+
+      .description {
+        color: #9ca3af;
+        line-height: 1.625;
+        transition: color 300ms ease;
+
+        &:hover {
+          color: #d1d5db;
+        }
+      }
+    }
+
+    &:hover .inner-overlay {
+      opacity: 1;
+    }
+  }
+}
+
+.group {
+  &:hover {
+    cursor: pointer;
+  }
+}
