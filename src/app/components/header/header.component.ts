@@ -16,6 +16,15 @@ import { LucideAngularModule,Brain, Menu, X } from 'lucide-angular';
         animate('0.5s ease-out')
       ])
     ]),
+    trigger('mobileOverlay', [
+      transition(':enter', [
+        style({ opacity: 0 }),
+        animate('300ms ease-out', style({ opacity: 1 }))
+      ]),
+      transition(':leave', [
+        animate('300ms ease-in', style({ opacity: 0 }))
+      ])
+    ]),
     trigger('navHover', [
       transition(':enter', [
         animate('0.3s ease-out', style({ transform: 'translateY(-2px)' }))
