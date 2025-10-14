@@ -84,7 +84,8 @@ export class SkillsComponent implements AfterViewInit, OnDestroy {
         { name: 'Angular', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg', proficiency: 'Advanced' },
         { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg', proficiency: 'Advanced' },
         { name: 'Express.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg', proficiency: 'Advanced' },
-        { name: 'REST APIs', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg', proficiency: 'Advanced' }
+        { name: 'REST APIs', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg', proficiency: 'Advanced' },
+        { name: 'Postman', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg', proficiency: 'Advanced' }
       ]
     },
     {
@@ -98,26 +99,36 @@ export class SkillsComponent implements AfterViewInit, OnDestroy {
   ];
 
   private observer?: IntersectionObserver;
-  inView: 'visible' | 'hidden' = 'hidden';
+  private resizeObserver?: ResizeObserver; // For resize detection
+  inView: 'visible' | 'hidden' = 'visible'; // Start visible to avoid initial hide
 
   constructor(private el: ElementRef, private ngZone: NgZone) {}
 
   ngAfterViewInit() {
-    const element = this.el.nativeElement.querySelector('#skills') as HTMLElement;
+    const element = this.el.nativeElement.querySelector('#skills') as HTMLElement; // Target header for reliability
     if (element) {
       this.observer = new IntersectionObserver(([entry]) => {
         this.ngZone.run(() => {
           this.inView = entry.isIntersecting ? 'visible' : 'hidden';
         });
-      }, { threshold: 0.3 });
+      }, { threshold: 0.2 }); // Lower threshold for mobile
       this.observer.observe(element);
+      console.log('Observer set on #skills'); // Debug
     } else {
       console.error('Element #skills not found!');
+      this.inView = 'visible'; // Fallback to visible
     }
+
+    // Handle resize for change detection
+    this.resizeObserver = new ResizeObserver(() => {
+      this.ngZone.run(() => {}); // Trigger CD on resize
+    });
+    this.resizeObserver.observe(this.el.nativeElement);
   }
 
   ngOnDestroy() {
     this.observer?.disconnect();
+    this.resizeObserver?.disconnect();
   }
 
   getCategoryDelay(index: number): string {

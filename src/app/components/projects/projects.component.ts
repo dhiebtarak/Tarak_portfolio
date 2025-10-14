@@ -73,7 +73,7 @@ export class ProjectsComponent implements AfterViewInit, OnDestroy {
       description:
         "CNN-based computer vision system for automated brain tumor detection from MRI scans. Achieved 95% accuracy using deep learning techniques.",
       image:
-        "https://images.pexels.com/photos/3825517/pexels-photo-3825517.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "/assets/BrainTumor.png",
       technologies: ["Computer Vision", "PyTorch", "OpenCV", "CNN"],
       demoLink: "#",
       githubLink: "https://www.kaggle.com/code/dhiebtarak/brain-tumor-using-cnn",

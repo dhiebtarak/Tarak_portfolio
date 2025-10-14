@@ -90,7 +90,7 @@ export class ServicesComponent implements AfterViewInit, OnDestroy {
     if (element) {
       this.observer = new IntersectionObserver(([entry]) => {
         this.inView = entry.isIntersecting ? 'visible' : 'hidden';
-      }, { threshold: 0.2 });
+      }, { threshold: 0.3 });
       this.observer.observe(element);
     } else {
       console.error('Element #services not found!');
