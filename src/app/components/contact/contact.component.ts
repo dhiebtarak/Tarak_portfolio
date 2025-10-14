@@ -77,7 +77,7 @@ export class ContactComponent implements AfterViewInit, OnDestroy {
   ];
 
   contactInfo = [
-    { name: 'mail', label: 'Email', value: 'tarak.dhieb@example.com' },
+    { name: 'mail', label: 'Email', value: 'tarak.dhieb.job@gmail.com' },
     { name: 'phone', label: 'Phone', value: '+216 29 590 495' },
     { name: 'map-pin', label: 'Location', value: 'Tunis, Tunisia' }
   ];
