@@ -105,23 +105,34 @@ export class SkillsComponent implements AfterViewInit, OnDestroy {
   constructor(private el: ElementRef, private ngZone: NgZone) {}
 
   ngAfterViewInit() {
-    const element = this.el.nativeElement.querySelector('#skills') as HTMLElement; // Target header for reliability
+    // Observe the whole section for better mobile detection
+    const element = this.el.nativeElement.querySelector('#skills') as HTMLElement;
     if (element) {
       this.observer = new IntersectionObserver(([entry]) => {
         this.ngZone.run(() => {
           this.inView = entry.isIntersecting ? 'visible' : 'hidden';
+          console.log('Skills inView:', this.inView); // Debug: Check console on mobile/resize
         });
-      }, { threshold: 0.2 }); // Lower threshold for mobile
+      }, { 
+        threshold: 0.1, // Lower for mobile (triggers at 5% visibility)
+        rootMargin: '10px' // No margin to avoid edge cases
+      });
       this.observer.observe(element);
-      console.log('Observer set on #skills'); // Debug
+      console.log('Skills observer set on #skills'); // Debug
     } else {
       console.error('Element #skills not found!');
-      this.inView = 'visible'; // Fallback to visible
+      this.inView = 'visible'; // Fallback
     }
 
-    // Handle resize for change detection
+    // Handle resize for change detection (prevents flicker on mobile rotate/resize)
     this.resizeObserver = new ResizeObserver(() => {
-      this.ngZone.run(() => {}); // Trigger CD on resize
+      this.ngZone.run(() => {
+        // Force re-check intersection on resize
+        if (this.observer) {
+          this.observer.unobserve(element!);
+          this.observer.observe(element!);
+        }
+      });
     });
     this.resizeObserver.observe(this.el.nativeElement);
   }
