@@ -73,7 +73,7 @@ export class ContactComponent implements AfterViewInit, OnDestroy {
   socialLinks = [
     { name: 'linkedin', href: 'https://www.linkedin.com/in/dhieb-tarak-03b192258/', color: 'hover:text-blue-400' },
     { name: 'github', href: 'https://github.com/dhiebtarak', color: 'hover:text-gray-300' },
-    { name: 'mail', href: 'mailto:tarak.dhieb.job@gmai.com', color: 'hover:text-red-400' }
+    { name: 'mail', href: 'mailto:tarak.dhieb.job@gmail.com', color: 'hover:text-red-400' }
   ];
 
   contactInfo = [
