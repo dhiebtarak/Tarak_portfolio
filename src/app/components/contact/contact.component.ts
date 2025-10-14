@@ -65,6 +65,7 @@ import { LucideAngularModule } from 'lucide-angular';
   ]
 })
 export class ContactComponent implements AfterViewInit, OnDestroy {
+  private backendUrl = 'https://portfolio-backend-9hn5.onrender.com/contact';
   form: FormGroup;
   focusedField = '';
   inView = false;
@@ -119,7 +120,7 @@ export class ContactComponent implements AfterViewInit, OnDestroy {
       this.loading = true;
       const formData = this.form.value;
   
-      fetch('http://localhost:5000/contact', {
+      fetch(this.backendUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
