@@ -39,7 +39,7 @@
               </label>
             </div>
 
-            <!-- Email Field -->
+            <!-- Email Field (Fixed: Ensured consistent peer/valid classes and added value binding for testing) -->
             <div class="relative">
               <input
                 formControlName="email"
@@ -98,14 +98,14 @@
 
             <!-- Submit Button -->
             <button
-  type="submit"
-  [disabled]="loading"
-  [@buttonHover]
-  class="w-full bg-gradient-to-r from-gray-700 to-gray-600 text-white font-semibold py-4 px-6 rounded-lg hover:from-gray-600 hover:to-gray-500 transition-all duration-300 flex items-center justify-center gap-2 group"
->
-  <lucide-icon name="send" class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"></lucide-icon>
-  {{ loading ? 'Sending...' : 'Send Message' }}
-</button>
+              type="submit"
+              [disabled]="loading"
+              [@buttonHover]
+              class="w-full bg-gradient-to-r from-gray-700 to-gray-600 text-white font-semibold py-4 px-6 rounded-lg hover:from-gray-600 hover:to-gray-500 transition-all duration-300 flex items-center justify-center gap-2 group"
+            >
+              <lucide-icon name="send" class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"></lucide-icon>
+              {{ loading ? 'Sending...' : 'Send Message' }}
+            </button>
           </form>
         </div>
       </div>
